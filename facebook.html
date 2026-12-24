@@ -1,0 +1,20 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefing pe Facebook</title>
+<style>body{font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;margin:0;background:#faf9f7;color:#1d1f23}main{max-width:480px;margin:0 auto;padding:48px 24px;text-align:center}h1{font-family:Georgia,serif;font-size:22px;border-top:4px solid #9e1f17;padding-top:16px}a{display:block;margin:14px 0;padding:14px;border-radius:999px;background:#9e1f17;color:#fff;text-decoration:none;font-weight:600}a.alt{background:none;color:#9e1f17;border:2px solid #9e1f17}@media (prefers-color-scheme:dark){body{background:#15161a;color:#eceae6}}</style>
+<script>
+// Pagina de trecere (25.12): în aplicația Facebook linkurile web spre Pagină dau „Page not found”;
+// pe telefon încercăm întâi aplicația, apoi, dacă nu e instalată, Pagina în browser.
+var ID = "61598100206107", WEB = "https://www.facebook.com/profile.php?id=" + ID, APP = "fb://profile/" + ID;
+var mobil = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+if (!mobil) { location.replace(WEB); }
+else {
+  var t = setTimeout(function () { if (!document.hidden) location.replace(WEB); }, 1500);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(t); });
+  location.href = APP;
+}
+</script></head><body><main>
+<h1>Briefing pe Facebook</h1>
+<p>Vă ducem la Pagina Briefingului. Dacă nu se deschide singură, alegeți:</p>
+<a href="fb://profile/61598100206107">Deschide în aplicația Facebook</a>
+<a class="alt" href="https://www.facebook.com/profile.php?id=61598100206107">Deschide în browser</a>
+</main></body></html>
