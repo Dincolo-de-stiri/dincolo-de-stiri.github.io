@@ -5,16 +5,20 @@
 // Pagina de trecere (25.12): în aplicația Facebook linkurile web spre Pagină dau „Page not found”;
 // pe telefon încercăm întâi aplicația, apoi, dacă nu e instalată, Pagina în browser.
 var ID = "61598100206107", WEB = "https://www.facebook.com/profile.php?id=" + ID, APP = "fb://profile/" + ID;
-var mobil = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+var ua = navigator.userAgent;
+var mobil = /iPhone|iPad|iPod|Android/i.test(ua);
+// în browserul din aplicațiile Meta (FBAN/FBAV/FB_IAB, Messenger, Instagram) deschiderea automată e blocată și adresa web dă
+// „Page not found”; acolo nu facem nimic singuri: merge doar butonul apăsat (proba autorului, 25.12, varianta 4)
+var inMeta = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(ua);
 if (!mobil) { location.replace(WEB); }
-else {
+else if (!inMeta) {
   var t = setTimeout(function () { if (!document.hidden) location.replace(WEB); }, 1500);
   document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(t); });
   location.href = APP;
 }
 </script></head><body><main>
 <h1>Briefing pe Facebook</h1>
-<p>Vă ducem la Pagina Briefingului. Dacă nu se deschide singură, alegeți:</p>
-<a href="fb://profile/61598100206107">Deschide în aplicația Facebook</a>
+<p>Pagina Briefingului pe Facebook:</p>
+<a href="fb://profile/61598100206107">Deschide Pagina</a>
 <a class="alt" href="https://www.facebook.com/profile.php?id=61598100206107">Deschide în browser</a>
 </main></body></html>
