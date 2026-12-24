@@ -11,14 +11,22 @@ var mobil = /iPhone|iPad|iPod|Android/i.test(ua);
 // „Page not found”; acolo nu facem nimic singuri: merge doar butonul apăsat (proba autorului, 25.12, varianta 4)
 var inMeta = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(ua);
 if (!mobil) { location.replace(WEB); }
-else if (!inMeta) {
+else if (inMeta) {
+  // proba autorului (25.12, 01:12): din browserul aplicației nu se deschide nimic, nici fb://; cititorul vine de pe Pagină
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("linkuri").style.display = "none";
+    document.getElementById("inmeta").style.display = "block";
+  });
+}
+else {
   var t = setTimeout(function () { if (!document.hidden) location.replace(WEB); }, 1500);
   document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(t); });
   location.href = APP;
 }
 </script></head><body><main>
 <h1>Briefing pe Facebook</h1>
-<p>Pagina Briefingului pe Facebook:</p>
+<p id="inmeta" style="display:none">Ești deja în aplicația Facebook. Apasă „X” din stânga sus ca să revii la Pagina Briefingului.</p>
+<div id="linkuri"><p>Pagina Briefingului pe Facebook:</p>
 <a href="fb://profile/61598100206107">Deschide Pagina</a>
-<a class="alt" href="https://www.facebook.com/profile.php?id=61598100206107">Deschide în browser</a>
+<a class="alt" href="https://www.facebook.com/profile.php?id=61598100206107">Deschide în browser</a></div>
 </main></body></html>
